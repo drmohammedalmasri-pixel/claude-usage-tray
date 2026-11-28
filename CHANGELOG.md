@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1 (not released yet)
+
+### New
+- **Restart the app** (menu, above Exit): closes the app and starts it again, which clears every wait left from a failed start (for example no internet right after Windows starts). While fetching fails, the popup also shows a small "Restart the app" button under the error.
+
 ## 1.3.0 (2026-11-10)
 
 ### New

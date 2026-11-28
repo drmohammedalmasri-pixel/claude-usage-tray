@@ -47,11 +47,12 @@ static class Program
         }
         bool created;
         bool updated = args.Length >= 1 && args[0] == "--updated";
+        bool restarted = args.Length >= 1 && args[0] == "--restarted";
         using (var m = new Mutex(true, "ClaudeUsageTray_SingleInstance", out created))
         {
-            if (!created && updated)
+            if (!created && (updated || restarted))
             {
-                // started by the old version during an update: wait until it has exited
+                // started by the old version during an update or a restart: wait until it has exited
                 try { created = m.WaitOne(20000); } catch (AbandonedMutexException) { created = true; }
             }
             if (!created) { Settings.Log("second start ignored, already running: " + OtherInstances()); return; }
@@ -533,14 +534,18 @@ public class Popup : Form
 
     static string Pct(double v) { return L.Pct(v); }
 
-    // small "sign in again" button under the error, only when the saved sign-in has expired
-    public event EventHandler SignInClick;
+    // small button under the error: "sign in again" when the saved sign-in has expired,
+    // otherwise "restart the app" while fetching fails (e.g. no internet at the first start)
+    public event EventHandler SignInClick, RestartClick;
+    bool btnRestart;
     Rectangle btnRect = Rectangle.Empty;
     bool btnHover;
     void SignInButton(View v)
     {
-        if (!v.LoginNeeded) { if (draw) btnRect = Rectangle.Empty; return; }
-        string t = L.T("signin");
+        bool restart = !v.LoginNeeded && !string.IsNullOrEmpty(v.Error);
+        if (!v.LoginNeeded && !restart) { if (draw) btnRect = Rectangle.Empty; return; }
+        if (draw) btnRestart = restart;
+        string t = L.T(restart ? "restart" : "signin");
         var tf = TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.SingleLine | (L.Rtl ? TextFormatFlags.RightToLeft : 0);
         int bw = TextRenderer.MeasureText(g, t, fSmall, Size.Empty, tf).Width + S(26), bh = H(fSmall) + S(10);
         y += S(3);
@@ -573,7 +578,9 @@ public class Popup : Form
     protected override void OnMouseClick(MouseEventArgs e)
     {
         base.OnMouseClick(e);
-        if (e.Button == MouseButtons.Left && btnRect.Contains(e.Location) && SignInClick != null) SignInClick(this, EventArgs.Empty);
+        if (e.Button != MouseButtons.Left || !btnRect.Contains(e.Location)) return;
+        var h = btnRestart ? RestartClick : SignInClick;
+        if (h != null) h(this, EventArgs.Empty);
     }
 
     int Render(Graphics gr, bool doDraw)
@@ -1025,6 +1032,7 @@ public class TrayApp : ApplicationContext
 
         WatchCredentials();
         pop.SignInClick += delegate { pop.Hide(); SignIn(); };
+        pop.RestartClick += delegate { pop.Hide(); RestartApp(); };
 
         Program.Stage = "icon";
         UpdateUi();
@@ -1073,6 +1081,7 @@ public class TrayApp : ApplicationContext
         miAuto.CheckOnClick = true; miAuto.Checked = IsAutostart(); miAuto.ShortcutKeyDisplayString = room;
         item(L.T("settings") + "…", '', delegate { ShowSettings(); });
         menu.Items.Add(new ToolStripSeparator());
+        item(L.T("restart"), '', delegate { RestartApp(); });
         item(L.T("exit"), '', delegate { ni.Visible = false; Application.Exit(); });
         menu.Opening += delegate
         {
@@ -1217,6 +1226,20 @@ public class TrayApp : ApplicationContext
     }
 
     // ---------- self-update ----------
+    // Full restart: a new process starts with --restarted (it waits for our mutex), this one exits.
+    // Clears every pause and wait (token retry, backoff) that a failed first start left behind.
+    void RestartApp()
+    {
+        try
+        {
+            Settings.Log("restart by user");
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Application.ExecutablePath, "--restarted") { UseShellExecute = false });
+        }
+        catch (Exception ex) { Settings.Log("restart failed: " + ex.Message); return; }
+        ni.Visible = false;
+        Application.Exit();
+    }
+
     public void AnnounceUpdate()
     {
         ni.ShowBalloonTip(5000, "Claude Usage Tray", L.T("upd_done", Updater.Version), ToolTipIcon.Info);

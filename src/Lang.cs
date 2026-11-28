@@ -190,6 +190,7 @@ public static class L
         { "refresh", new[] { "تحديث الآن", "Refresh now", "立即刷新", "Actualizar ahora", "Actualiser maintenant", "Jetzt aktualisieren" } },
         { "history", new[] { "سجل الاستهلاك", "Usage history", "用量历史", "Historial de uso", "Historique d’utilisation", "Verbrauchsverlauf" } },
         { "open_page", new[] { "فتح صفحة الاستهلاك", "Open usage page", "打开用量页面", "Abrir página de uso", "Ouvrir la page d’utilisation", "Nutzungsseite öffnen" } },
+        { "restart", new[] { "إعادة تشغيل البرنامج", "Restart the app", "重新启动程序", "Reiniciar la aplicación", "Redémarrer l'application", "Programm neu starten" } },
         { "exit", new[] { "إغلاق البرنامج", "Exit", "退出", "Salir", "Quitter", "Beenden" } },
         { "export_title", new[] { "تصدير السجل", "Export history", "导出历史", "Exportar historial", "Exporter l’historique", "Verlauf exportieren" } },
         { "csv_filter", new[] { "ملفات إكسل (*.csv)|*.csv", "Excel files (*.csv)|*.csv", "Excel 文件 (*.csv)|*.csv", "Archivos de Excel (*.csv)|*.csv", "Fichiers Excel (*.csv)|*.csv", "Excel-Dateien (*.csv)|*.csv" } },
