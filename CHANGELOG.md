@@ -1,9 +1,10 @@
 # Changelog
 
-## 1.3.1 (not released yet)
+## 1.3.1 (2026-11-28)
 
 ### New
 - **Restart the app** (menu, above Exit): closes the app and starts it again, which clears every wait left from a failed start (for example no internet right after Windows starts). While fetching fails, the popup also shows a small "Restart the app" button under the error.
+- **5-hour reset time**: the 5-hour line now also shows the clock time of the reset, e.g. "Resets in 2 hours 39 minutes, at 12:10".
 
 ## 1.3.0 (2026-11-10)
 

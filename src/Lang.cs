@@ -117,7 +117,7 @@ public static class L
         { "used_all", new[] { "استهلكت حصة الأسبوع كلها", "You have used the whole weekly limit", "本周额度已全部用完", "Has usado todo el límite semanal", "Vous avez utilisé toute la limite hebdomadaire", "Wochenlimit komplett verbraucht" } },
         { "left_until", new[] { "باقي لك {0} حتى التجديد", "{0} left until the reset", "距重置还剩 {0}", "Te queda {0} hasta el reinicio", "Il vous reste {0} avant la réinitialisation", "Noch {0} bis zum Reset" } },
         { "per_day", new[] { "تقدر تستعمل {0} يومياً حتى التجديد", "You can use {0} per day until the reset", "重置前每天可用 {0}", "Puedes usar {0} al día hasta el reinicio", "Vous pouvez utiliser {0} par jour jusqu’à la réinitialisation", "Du kannst bis zum Reset {0} pro Tag nutzen" } },
-        { "five_reset", new[] { "تتجدد بعد {0}", "Resets in {0}", "{0}后重置", "Se reinicia en {0}", "Réinitialisation dans {0}", "Reset in {0}" } },
+        { "five_reset", new[] { "تتجدد بعد {0}، الساعة {1}", "Resets in {0}, at {1}", "{0}后重置（{1}）", "Se reinicia en {0}, a las {1}", "Réinitialisation dans {0}, à {1}", "Reset in {0}, um {1}" } },
         { "sessions_left", new[] { "باقي لك تقريباً {0} حتى التجديد", "About {0} left until the reset", "距重置约剩 {0}", "Quedan unas {0} hasta el reinicio", "Il reste environ {0} avant la réinitialisation", "Bis zum Reset bleiben etwa {0}" } },
         { "less_half", new[] { "", "less than half a session", "不到半个会话", "menos de media sesión", "moins d’une demi-session", "weniger als eine halbe Sitzung" } },
         { "full_one", new[] { "", "{0} full session", "{0} 个完整会话", "{0} sesión completa", "{0} session complète", "{0} volle Sitzung" } },

@@ -1430,7 +1430,7 @@ public class TrayApp : ApplicationContext
         if (st.LastFivePct.HasValue && !manual)
         {
             DateTime? fr = Settings.S2D(st.LastFiveReset);
-            if (fr.HasValue && fr.Value > now) { v.Five = st.LastFivePct; v.FiveReset = L.T("five_reset", L.Span(fr.Value - now, true)); }
+            if (fr.HasValue && fr.Value > now) { v.Five = st.LastFivePct; v.FiveReset = L.T("five_reset", L.Span(fr.Value - now, true), fr.Value.ToString("HH:mm")); }
             else if (!fr.HasValue) v.Five = st.LastFivePct;
             else v.Five = 0; // window already renewed
         }
